@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WoodyLovely</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="index.css" />
+    <script src="index.js"></script>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+      }
+
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background-color: white;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 30px;
+        border-top: 2px solid olive;
+        border-bottom: 2px solid olive;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .logo img {
+        height: 40px;
+      }
+
+      .logo span {
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      nav {
+        display: flex;
+        gap: 25px;
+        position: relative;
+      }
+
+      nav .menu-item {
+        position: relative;
+      }
+
+      nav a {
+        text-decoration: none;
+        color: black;
+        font-weight: 600;
+        font-size: 15px;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+      }
+
+      nav a i {
+        font-size: 10px;
+        margin-left: 4px;
+      }
+
+      nav a.contact {
+        color: olive;
+      }
+
+      .dropdown {
+        display: none;
+        position: absolute;
+        top: 36px;
+        background-color: white;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        min-width: 150px;
+        border-radius: 4px;
+        z-index: 999;
+      }
+
+      .dropdown a {
+        display: block;
+        padding: 6px 10px;
+        color: black;
+        font-size: 14px;
+      }
+
+      .menu-item:hover .dropdown {
+        display: block;
+      }
+
+      .right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .search-bar {
+        position: relative;
+        border: 1px solid #ccc;
+        border-radius: 30px;
+        padding: 6px 15px;
+        display: flex;
+        align-items: center;
+        width: 230px;
+      }
+
+      .search-bar input {
+        border: none;
+        outline: none;
+        width: 100%;
+      }
+
+      .search-bar i {
+        color: gray;
+        cursor: pointer;
+      }
+
+      .icon {
+        font-size: 20px;
+        cursor: pointer;
+        position: relative;
+      }
+
+      .cart-badge {
+        background: olive;
+        color: white;
+        font-size: 10px;
+        position: absolute;
+        top: -6px;
+        right: -6px;
+        padding: 2px 5px;
+        border-radius: 50%;
+      }
+
+      @media screen and (max-width: 768px) {
+        header {
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 15px;
+        }
+
+        nav {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+
+        .right {
+          justify-content: center;
+          flex-wrap: wrap;
+        }
+
+        .dropdown {
+          position: static;
+          box-shadow: none;
+          border: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <!-- Logo -->
+      <div class="logo">
+        <img src="images/logo.png" alt="logo" />
+        <span>LoveyWoodey</span>
+      </div>
+
+      <!-- Navigation -->
+      <nav>
+        <div class="menu-item">
+          <a href="#">DECOR <i class="fa-solid fa-angle-down"></i></a>
+          <div class="dropdown">
+            <a href="#">Wall Art</a>
+            <a href="#">Vases</a>
+            <a href="#">Lamps</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <a href="#">FURNITURE <i class="fa-solid fa-angle-down"></i></a>
+          <div class="dropdown">
+            <a href="#">Sofas</a>
+            <a href="#">Tables</a>
+            <a href="#">Chairs</a>
+          </div>
+        </div>
+
+        <a href="#">DIY KITS</a>
+
+        <div class="menu-item">
+          <a href="#">COLLECTIBLES <i class="fa-solid fa-angle-down"></i></a>
+          <div class="dropdown">
+            <a href="#">Miniatures</a>
+            <a href="#">Handmade</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <a href="#">GIFTS <i class="fa-solid fa-angle-down"></i></a>
+          <div class="dropdown">
+            <a href="#">For Him</a>
+            <a href="#">For Her</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <a href="#">BLOG <i class="fa-solid fa-angle-down"></i></a>
+          <div class="dropdown">
+            <a href="#">Wood Tips</a>
+            <a href="#">Inspiration</a>
+          </div>
+        </div>
+
+        <div class="menu-item">
+          <a href="#">CONTACT US <i class="fa-solid fa-angle-down"></i></a>
+          <div class="dropdown">
+            <a href="#">Instagram</a>
+            <a href="#">Whatsapp</a>
+          </div>
+        </div>
+        
+      </nav>
+
+      <!-- Right Section -->
+      <div class="right">
+        <div class="search-bar">
+          <input type="text" placeholder="Search for products" />
+          <i class="fa fa-search"></i>
+        </div>
+        <i class="fa-regular fa-user icon"></i>
+        <div class="icon">
+          <i class="fa fa-shopping-cart"></i>
+          <div class="cart-badge">0</div>
+        </div>
+      </div>
+    </header>
+    <section class="hero-section">
+      <div class="hero-overlay">
+        <h1>LoveyWoodey</h1>
+        <p>
+          Crafted with love. Styled by nature. Discover timeless wooden
+          elegance.
+        </p>
+      </div>
+    </section>
+    <section class="category-section">
+      <h2 class="section-title">Explore Our Categories</h2>
+      <div class="category-cards">
+        <!-- Decor -->
+        <div class="category-card">
+          <img src="images/decor.png " alt="Decor" />
+          <h3>Decor</h3>
+          <p>Artful touches for every space</p>
+        </div>
+
+        <!-- Furniture -->
+        <div class="category-card">
+          <img src="images/furniture.png" alt="Furniture" />
+          <h3>Furniture</h3>
+          <p>Handcrafted elegance meets comfort</p>
+        </div>
+
+        <!-- Gifts -->
+        <div class="category-card">
+          <img src="images/gifts.png" alt="Gifts" />
+          <h3>Gifts</h3>
+          <p>Make moments memorable</p>
+        </div>
+
+        <div class="category-card">
+      <img src="images/collectibles.png" alt="Collectibles">
+      <h3>Collectibles</h3>
+      <p>Timeless pieces that tell stories</p>
+    </div>
+  </div>
+      </div>
+
+    </section>
+
+    
+      <section class="product-gallery">
+        <h2 class="section-title" style="color:#000000">Our Popular Products</h2>
+        <div class="product-container">
+          <div class="product-card">
+            <img src="images/wood1.jpg" alt="Wood Product 1" />
+            <h3>Solid Wood Table</h3>
+            <p>₹4,999</p>
+          </div>
+          <div class="product-card">
+            <img src="images/wood2.jpg" alt="Wood Product 2" />
+            <h3>Wooden Bookshelf</h3>
+            <p>₹7,499</p>
+          </div>
+          <div class="product-card">
+            <img src="images/wood3.jpg" alt="Wood Product 3" />
+            <h3>Classic Rocking Chair</h3>
+            <p>₹6,999</p>
+          </div>
+          <div class="product-card">
+  <img src="images/wood4.jpg" alt="Wood Product 4" />
+  <h3>Rustic Coffee Table</h3>
+  <p>₹5,499</p>
+</div>
+
+<div class="product-card">
+  <img src="images/wood5.jpg" alt="Wood Product 5" />
+  <h3>Hand-Carved Wall Art</h3>
+  <p>₹3,299</p>
+</div>
+
+<div class="product-card">
+  <img src="images/wood6.jpg" alt="Wood Product 6" />
+  <h3>Vintage Wood Clock</h3>
+  <p>₹2,199</p>
+</div>
+
+<div class="product-card">
+  <img src="images/wood7.jpg" alt="Wood Product 7" />
+  <h3>Miniature Wooden Chest</h3>
+  <p>₹1,499</p>
+</div>
+
+<div class="product-card">
+  <img src="images/wood8.jpg" alt="Wood Product 8" />
+  <h3>Wooden Serving Tray Set</h3>
+  <p>₹1,799</p>
+</div>
+
+<div class="product-card">
+  <img src="images/wood9.jpg" alt="Wood Product 9" />
+  <h3>Wooden Plant Stand</h3>
+  <p>₹2,499</p>
+</div>
+
+<div class="product-card">
+  <img src="images/wood10.jpg" alt="Wood Product 10" />
+  <h3>Engraved Wooden Nameplate</h3>
+  <p>₹999</p>
+</div>
+
+<div class="product-card">
+  <img src="images/wood11.jpg" alt="Wood Product 11" />
+  <h3>Handcrafted Wooden Lamp</h3>
+  <p>₹3,899</p>
+</div>
+
+<div class="product-card">
+  <img src="images/wood12.jpg" alt="Wood Product 12" />
+  <h3>Wooden Jewelry Box</h3>
+  <p>₹1,299</p>
+</div>
+
+<section class="testimonials">
+  <h2>What Our Customers Say</h2>
+  <div class="testimonial-container" id="scrollContainer">
+    <div class="testimonial-card">
+      <p>“Absolutely love the craftsmanship! My living room looks amazing.”</p>
+      <h4>– Aarti M.</h4>
+    </div>
+    <div class="testimonial-card">
+      <p>“Quick delivery and amazing quality. The bookshelf is stunning.”</p>
+      <h4>– Ramesh K.</h4>
+    </div>
+    <div class="testimonial-card">
+      <p>“The attention to detail is superb. Loved the wood texture!”</p>
+      <h4>– Priya D.</h4>
+    </div>
+    <div class="testimonial-card">
+      <p>“Perfect gift collection. My parents were thrilled.”</p>
+      <h4>– Tanvi R.</h4>
+    </div>
+    
+  </div>
+</section>
+
+
+        </div>
+      </section>
+      <!-- NEWSLETTER SIGNUP -->
+<section class="newsletter">
+  <h2>Stay Connected</h2>
+  <p>Get updates on new arrivals and exclusive offers!</p>
+  <form>
+    <input type="email" placeholder="Enter your email" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<!-- OUR STORY -->
+<section class="our-story">
+  <h2>Our Story</h2>
+  <p>
+    LoveyWoodey began with a simple dream – to bring the warmth of handcrafted wood into every home. 
+    Each piece reflects passion, tradition, and a touch of nature.
+  </p>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq">
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h4>What is your return policy?</h4>
+    <p>Returns are accepted within 7 days of delivery.</p>
+  </div>
+  <div class="faq-item">
+    <h4>Do you offer custom wood furniture?</h4>
+    <p>Yes, contact us for customizations and bulk orders.</p>
+  </div>
+  <div class="faq-item">
+    <h4>How long does shipping take?</h4>
+    <p>We usually ship within 3–5 business days across India.</p>
+  </div>
+</section>
+
+<!-- IMAGE GALLERY / INSTAGRAM FEED -->
+<section class="gallery">
+  <h2>Inspiration Gallery</h2>
+  <div class="gallery-images">
+    <img src="images/gallery1.jpg" alt="Decor Setup 1">
+    <img src="images/gallery2.jpg" alt="Decor Setup 2">
+    <img src="images/gallery3.jpg" alt="Decor Setup 3">
+  </div>
+</section>
+
+<!-- CONTACT / SUPPORT SECTION -->
+<section class="contact">
+  <h2>Contact Us</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Your Email" required>
+    <textarea placeholder="Your Message" required></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+  <p>Email: support@loveywoodey.com | Instagram: @loveywoodey</p>
+</section>
+
+    </body>
+  </body>
+</html>
